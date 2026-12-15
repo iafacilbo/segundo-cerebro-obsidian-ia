@@ -1,72 +1,76 @@
-# Segundo cerebro con IA: Obsidian + patrón LLM Wiki
+🇺🇸 English | 🇪🇸 [Español](README.es.md)
 
-> *EN: An Obsidian vault template where Claude Code maintains a personal knowledge wiki (Karpathy's "LLM Wiki" pattern) adapted for active reading with the Iceberg model, spaced repetition and Socratic self-testing.*
+# Second Brain with AI: Obsidian + the LLM Wiki Pattern
 
-**Una bóveda de Obsidian en la que la IA hace el trabajo pesado (resumir, conectar, archivar, mantener) mientras la persona conserva el esfuerzo que fija el aprendizaje: explicar con sus propias palabras.**
+> An Obsidian vault template where Claude Code maintains a personal knowledge wiki (Karpathy's "LLM Wiki" pattern) adapted for active reading with the Iceberg model, spaced repetition and Socratic self-testing.
 
-![Obsidian](https://img.shields.io/badge/Obsidian-7C3AED?style=flat-square&logo=obsidian&logoColor=white) ![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=anthropic&logoColor=white) ![Markdown](https://img.shields.io/badge/Markdown-000000?style=flat-square&logo=markdown&logoColor=white) ![Dataview](https://img.shields.io/badge/Dataview-4B5563?style=flat-square) ![Licencia MIT](https://img.shields.io/badge/Licencia%20MIT-yellow?style=flat-square)
+**An Obsidian vault in which the AI does the heavy lifting (summarizing, connecting, filing, maintaining) while the person keeps the effort that makes learning stick: explaining things in their own words.**
+
+![Obsidian](https://img.shields.io/badge/Obsidian-7C3AED?style=flat-square&logo=obsidian&logoColor=white) ![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=anthropic&logoColor=white) ![Markdown](https://img.shields.io/badge/Markdown-000000?style=flat-square&logo=markdown&logoColor=white) ![Dataview](https://img.shields.io/badge/Dataview-4B5563?style=flat-square) ![MIT License](https://img.shields.io/badge/MIT%20License-yellow?style=flat-square)
 
 ---
 
-## Problema
+## Problem
 
-Leer mucho no es aprender mucho. Las notas tradicionales se acumulan sin conexiones, y delegar el resumen a la IA elimina justamente el esfuerzo cognitivo que hace que el conocimiento quede en la memoria.
+Reading a lot is not the same as learning a lot. Traditional notes pile up without connections, and delegating the summary to AI removes precisely the cognitive effort that makes knowledge stay in memory.
 
-## Solución
+## Solution
 
-Una bóveda con **3 capas** y **5 skills de agente**, inspirada en el patrón *LLM Wiki* de Andrej Karpathy y adaptada a la lectura activa con el **Modelo del Iceberg** (evento → patrón → estructura → modelo mental):
+A vault with **3 layers** and **5 agent skills**, inspired by Andrej Karpathy's *LLM Wiki* pattern and adapted for active reading with the **Iceberg Model** (event → pattern → structure → mental model):
 
-- **`Fuentes/`** — capa cruda e inmutable (capítulos, artículos, transcripciones). La IA lee, nunca escribe.
-- **`Wiki/`** — la escribe la IA: `Resúmenes/`, `Conceptos/`, `Temas/`, `Conexiones/`.
-- **`CLAUDE.md`** — el esquema: estructura y flujos.
+- **`Fuentes/`** (Sources) — raw, immutable layer (chapters, articles, transcripts). The AI reads, never writes.
+- **`Wiki/`** — written by the AI: `Resúmenes/` (summaries), `Conceptos/` (concepts), `Temas/` (topics), `Conexiones/` (connections).
+- **`CLAUDE.md`** — the schema: structure and workflows.
 
-**Peaje cognitivo (bloqueante):** antes de analizar una fuente nueva, la IA se detiene y pide 3 líneas con las palabras del usuario sobre la idea central. La sección `## En mis palabras` de cada concepto es solo del usuario: la IA nunca la completa.
+**Cognitive toll (blocking):** before analyzing a new source, the AI stops and asks for 3 lines in the user's own words about the central idea. The `## En mis palabras` ("In my own words") section of each concept belongs to the user alone: the AI never fills it in.
 
-| Skill | Operación |
+| Skill | Operation |
 |---|---|
-| `ingerir-fuente` | Procesa una fuente nueva: resumen con Iceberg, conceptos, índice y bitácora |
-| `conectar-ideas` | Cruza ideas de varias fuentes sobre un tema |
-| `repasar` | Repaso espaciado de conceptos según su fecha `revisar` |
-| `interrogacion-socratica` | Examen socrático para detectar huecos de comprensión |
-| `lint-wiki` | Chequeo de salud: páginas huérfanas, frontmatter, enlaces rotos |
+| `ingerir-fuente` | Processes a new source: Iceberg summary, concepts, index and log |
+| `conectar-ideas` | Cross-links ideas from several sources on a topic |
+| `repasar` | Spaced repetition of concepts according to their `revisar` date |
+| `interrogacion-socratica` | Socratic quiz to detect gaps in understanding |
+| `lint-wiki` | Health check: orphan pages, frontmatter, broken links |
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-    U["Usuario<br/>cura fuentes y pregunta"] -->|"3 líneas propias<br/>(peaje cognitivo)"| I["skill ingerir-fuente"]
-    F["Fuentes/<br/>(inmutable)"] --> I
+    U["User<br/>curates sources and asks"] -->|"3 lines of their own<br/>(cognitive toll)"| I["skill ingerir-fuente"]
+    F["Fuentes/<br/>(immutable)"] --> I
     I --> R["Wiki/Resúmenes"]
     I --> C["Wiki/Conceptos"]
     C --> CX["skill conectar-ideas"] --> X["Wiki/Conexiones y Temas"]
     C --> RP["skill repasar"]
     C --> SO["skill interrogacion-socratica"]
     I --> IDX["index.md + log.md"]
-    L["skill lint-wiki"] -.revisa.-> C
-    P["Panel.md (Dataview)"] -.consulta.-> C
+    L["skill lint-wiki"] -.checks.-> C
+    P["Panel.md (Dataview)"] -.queries.-> C
 ```
 
-## Capturas
+## Screenshots
 
-El repositorio incluye una bóveda de demostración con páginas de ejemplo genéricas (`Wiki/`, `Fuentes/`, `index.md`, `log.md`) para ver el formato del frontmatter, los enlaces `[[ ]]` y la separación entre cita textual e inferencia. Ábrelo como bóveda en Obsidian para ver el grafo.
+The repository includes a demo vault with generic sample pages (`Wiki/`, `Fuentes/`, `index.md`, `log.md`) so you can see the frontmatter format, the `[[ ]]` links and the separation between verbatim quote and inference. Open it as a vault in Obsidian to see the graph.
 
-## Resultados
+## Results
 
-- Uso personal sostenido desde septiembre de 2026: más de 30 fuentes ingeridas y más de 130 páginas de concepto conectadas (la bóveda personal no se publica; aquí está solo el sistema).
-- El mismo enfoque de "la IA asiste, la persona decide" alimentó el módulo de posgrado sobre IA en educación.
+- Sustained personal use since September 2026: more than 30 sources ingested and more than 130 connected concept pages (the personal vault is not published; only the system is here).
+- The same "AI assists, the person decides" approach fed the postgraduate module on AI in education.
 
-## Mi rol
+## My role
 
-Diseño del sistema: adaptación del patrón LLM Wiki, reglas de páginas, peaje cognitivo y las 5 skills.
+System design: adaptation of the LLM Wiki pattern, page rules, the cognitive toll and the 5 skills.
 
-## Cómo ejecutarlo
+## How to run it
 
-1. Clona el repositorio y ábrelo como bóveda en [Obsidian](https://obsidian.md) (instala el plugin comunitario **Dataview** para `Panel.md`).
-2. Abre [Claude Code](https://docs.anthropic.com/claude-code) en la carpeta.
-3. Coloca una fuente en `Fuentes/` y pide: *"ingiere esta fuente"*.
+1. Clone the repository and open it as a vault in [Obsidian](https://obsidian.md) (install the **Dataview** community plugin for `Panel.md`).
+2. Open [Claude Code](https://docs.anthropic.com/claude-code) in the folder.
+3. Put a source in `Fuentes/` and ask: *"ingest this source"*.
 
-## Autor
+> **Note:** the skills and wiki pages are written in Spanish.
 
-**Ivan Fabricio Pedraza Araujo** — IA aplicada a educación y automatización · [IA FACIL BOLIVIA](https://github.com/iafacilbo) · Docente de posgrado UCB.
+## Author
 
-Licencia: [MIT](LICENSE).
+**Ivan Fabricio Pedraza Araujo** — Applied AI for education and automation · [IA FACIL BOLIVIA](https://github.com/iafacilbo) · UCB postgraduate lecturer.
+
+License: [MIT](LICENSE).
